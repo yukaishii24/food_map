@@ -1,0 +1,15 @@
+<header class="top-bar">
+  <div class="top-bar-left">
+    <%= link_to "Food Map", root_path, class: "app-title" %>
+  </div>
+
+  <nav class="top-bar-right">
+    <% if respond_to?(:current_user) && current_user.present? %>
+      <%= link_to "Halo ! :#{current_user.name}", user_path(current_user), class: "user-greeting" %>
+    <% else %>
+      <%= link_to "ログイン", "#", class: "user-greeting" %>
+    <% end %>
+
+    <%= link_to "Post", new_restaurant_path, class: "post-link" %>
+  </nav>
+</header>
