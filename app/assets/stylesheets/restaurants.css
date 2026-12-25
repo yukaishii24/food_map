@@ -43,9 +43,15 @@ body {
 }
 
 .main-area {
-  min-height: calc(100vh - 90px);
+  height: calc(100vh - 90px);
   background-color: #ffffff;
   border-right: 1px solid #555555;
   border-bottom: 1px solid #555555;
   border-left: 1px solid #555555;
+}
+
+/* 地図 */
+#map {
+  width: 100%;
+  height: calc(100vh - 92px);
 }
