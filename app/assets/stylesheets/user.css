@@ -1,0 +1,183 @@
+/* =========================================
+   認証画面（新規登録・ログイン）共通スタイル
+   ========================================= */
+
+.auth-wrapper {
+  position: relative;
+  background-color: #fff3e0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.auth-header {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+}
+
+.auth-container {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 480px;
+  padding: 40px 35px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.auth-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+/* フォーム項目 */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #444444;
+  margin-bottom: 8px;
+}
+
+/* 「必須」バッジ */
+.required {
+  background-color: #e64a19;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* テキスト入力欄 */
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #ff7043;
+  box-shadow: none;
+}
+
+/* お名前カナの横並びレイアウト */
+.form-name-kana {
+  display: flex;
+  gap: 12px;
+}
+
+.form-name-kana .form-input {
+  width: 50%;
+}
+
+/* 送信ボタン */
+.form-actions {
+  margin-top: 30px;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background-color: #ff7043;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+  background-color: #f4511e;
+}
+
+/* 下部リンク（ログイン・新規登録への切り替え） */
+.auth-links {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.auth-links a {
+  color: #666666;
+  text-decoration: none;
+  border-bottom: 1px solid #cccccc;
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.auth-links a:hover {
+  color: #ff7043;
+  border-color: #ff7043;
+}
+
+/* =========================================
+   エラー・フラッシュメッセージ用
+   ========================================= */
+
+/* ログイン失敗時のメッセージ */
+.login-flash-message {
+  color: #d32f2f;
+  background-color: #ffebee;
+  font-size: 14px;
+  text-align: center;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.login-flash-message:empty {
+  display: none; /* メッセージが空のときは非表示 */
+}
+
+/* Devise標準のバリデーションエラー表示（#error_explanation） */
+#error_explanation {
+  background-color: #ffebee;
+  border: 1px solid #ef9a9a;
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 20px;
+  color: #c62828;
+}
+
+#error_explanation h2 {
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+#error_explanation ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+}
+
+/* Railsがエラー時に自動挿入する div のレイアウト崩れ防止 */
+.field_with_errors {
+  display: contents;
+}
+
+.field_with_errors .form-input {
+  border-color: #d32f2f;
+  background-color: #fff8f8;
+}
