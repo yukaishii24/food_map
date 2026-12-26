@@ -24,34 +24,32 @@
         1. お店の情報
       </h3>
 
+      <%# ▼ 検索窓（ここで店名を入力して候補を選択する） %>
+      <div class="form-group" style="background-color: #fff8f0; padding: 15px; border-radius: 8px; border: 1px dashed #ff7043;">
+        <label for="place-search-input" style="color: #e64a19;">🔍 お店を検索して自動入力</label>
+        <input id="place-search-input" type="text" placeholder="店名や駅名を入力して候補から選択（例: 渋谷 カフェ）" class="form-input" autocomplete="off">
+        <p style="font-size: 12px; color: #666; margin: 6px 0 0 0;">※ 候補リストからお店をクリックすると、下の項目が自動で埋まります。</p>
+      </div>
+
       <div class="form-group">
         <%= f.label :name, "店名" %><span class="required">必須</span>
-        <%= f.text_field :name, placeholder: "例) 〇〇カフェ 渋谷店", class: "form-input" %>
+        <%= f.text_field :name, id: "restaurant_name", placeholder: "上の検索から自動入力されます", class: "form-input", readonly: true %>
       </div>
 
       <div class="form-group">
         <%= f.label :address, "住所" %><span class="required">必須</span>
-        <%= f.text_field :address, placeholder: "例) 東京都渋谷区道玄坂1-2-3", class: "form-input" %>
+        <%= f.text_field :address, id: "restaurant_address", placeholder: "上の検索から自動入力されます", class: "form-input", readonly: true %>
       </div>
 
       <div class="form-group">
         <%= f.label :website, "Webサイト / SNS（任意）" %>
-        <%= f.text_field :website, placeholder: "例) https://example.com", class: "form-input" %>
+        <%= f.text_field :website, id: "restaurant_website", placeholder: "登録がある場合は自動入力されます", class: "form-input" %>
       </div>
 
-      <%# ▼ 仮入力フィールド（あとでGoogle Places APIの検索結果から自動セットする項目） %>
-      <div class="form-group">
-        <%= f.label :place_id, "店舗ID（仮入力）" %><span class="required">必須</span>
-        <%= f.text_field :place_id, placeholder: "例) place_test_001（重複不可）", class: "form-input" %>
-      </div>
-
-      <div class="form-group">
-        <label>緯度・経度（仮入力）</label><span class="required">必須</span>
-        <div class="form-name-kana">
-          <%= f.text_field :latitude, placeholder: "緯度 例) 35.6580", class: "form-input" %>
-          <%= f.text_field :longitude, placeholder: "経度 例) 139.7016", class: "form-input" %>
-        </div>
-      </div>
+      <%# ▼ 店舗ID・緯度・経度は裏側で自動セットする（画面からは隠す） %>
+      <%= f.hidden_field :place_id, id: "restaurant_place_id" %>
+      <%= f.hidden_field :latitude, id: "restaurant_latitude" %>
+      <%= f.hidden_field :longitude, id: "restaurant_longitude" %>
 
       <hr style="border: none; border-top: 1px solid #eeeeee; margin: 30px 0;">
 
@@ -105,3 +103,53 @@
     </div>
   </div>
 </div>
+
+<%# Google Places API オートコンプリート処理 %>
+<script>
+  function initAutocomplete() {
+    const input = document.getElementById("place-search-input");
+    if (!input) return;
+
+    // 日本国内の飲食店・施設に絞って検索候補を出す設定
+    const options = {
+      componentRestrictions: { country: "jp" },
+      fields: ["place_id", "name", "formatted_address", "geometry", "website"],
+      types: ["establishment"]
+    };
+
+    const autocomplete = new google.maps.places.Autocomplete(input, options);
+
+    // 検索窓でEnterキーを押したときにフォームが誤送信されるのを防ぐ
+    input.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+      }
+    });
+
+    // 候補リストからお店が選択されたときの処理
+    autocomplete.addListener("place_changed", function() {
+      const place = autocomplete.getPlace();
+      if (!place.geometry || !place.geometry.location) {
+        alert("候補リストからお店を選択してください");
+        return;
+      }
+
+      // 住所から不要な「日本、〒xxx-xxxx 」を整形して綺麗にする
+      let cleanAddress = place.formatted_address || "";
+      cleanAddress = cleanAddress.replace(/^日本、\s*〒\d{3}-\d{4}\s*/, "");
+
+      // 各フォーム欄に自動入力
+      document.getElementById("restaurant_place_id").value = place.place_id || "";
+      document.getElementById("restaurant_name").value = place.name || "";
+      document.getElementById("restaurant_address").value = cleanAddress;
+      document.getElementById("restaurant_latitude").value = place.geometry.location.lat();
+      document.getElementById("restaurant_longitude").value = place.geometry.location.lng();
+      document.getElementById("restaurant_website").value = place.website || "";
+    });
+  }
+</script>
+
+<%# URLが途切れないよう変数で結合して Places ライブラリを読み込む %>
+<% maps_base = "https://googleapis.com" %>
+<% maps_path = "/maps/api/js?key=#{ENV['GOOGLE_MAPS_API_KEY']}&libraries=places&callback=initAutocomplete" %>
+<script src="<%= maps_base + maps_path %>" async defer></script>
