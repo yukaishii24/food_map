@@ -186,3 +186,227 @@ body {
   color: #777777;
   padding: 40px 0;
 }
+
+/* トップページカードリンク & 店舗詳細ページ */
+.review-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.show-wrapper {
+  background-color: #fafafa;
+  min-height: calc(100vh - 90px);
+  padding: 30px 20px 60px;
+}
+
+.show-container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* 店舗情報カード */
+.restaurant-detail-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  margin-bottom: 32px;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.detail-name {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333333;
+  margin: 0;
+}
+
+.detail-avg-rating {
+  font-size: 18px;
+  color: #333333;
+}
+
+.detail-avg-rating .stars {
+  color: #ffb300;
+  font-size: 20px;
+}
+
+.detail-avg-rating .review-count {
+  font-size: 14px;
+  color: #777777;
+}
+
+.detail-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.detail-info-item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.info-label {
+  font-weight: bold;
+  color: #555555;
+  min-width: 95px;
+}
+
+.info-text {
+  color: #333333;
+  word-break: break-all;
+}
+
+.website-link {
+  color: #ff7043;
+  text-decoration: underline;
+}
+
+.detail-map-box {
+  width: 100%;
+  height: 280px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #eeeeee;
+}
+
+/* レビュー一覧エリア */
+.detail-reviews-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-write-review {
+  background-color: #ff7043;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.btn-write-review:hover {
+  background-color: #f4511e;
+}
+
+.detail-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detail-review-item {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.review-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.review-user-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.user-name {
+  font-weight: bold;
+  color: #333333;
+}
+
+.visited-date {
+  color: #888888;
+}
+
+.review-badges {
+  display: flex;
+  gap: 8px;
+}
+
+.badge-tag {
+  background-color: #fff3e0;
+  color: #e64a19;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 15px;
+}
+
+.badge-tag.scene {
+  background-color: #f0f4f8;
+  color: #455a64;
+}
+
+.review-item-rating {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.review-item-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #222222;
+  margin: 0 0 12px 0;
+}
+
+.review-item-body {
+  font-size: 14px;
+  color: #444444;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.review-item-image {
+  margin-top: 12px;
+}
+
+.detail-photo {
+  max-width: 100%;
+  max-height: 400px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.back-link-area {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.back-link {
+  color: #666666;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: #ff7043;
+  text-decoration: underline;
+}

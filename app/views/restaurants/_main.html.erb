@@ -19,36 +19,36 @@
     <% if @reviews.present? %>
       <div class="reviews-grid">
         <% @reviews.each do |review| %>
-          <div class="review-card">
-            <%# 写真表示エリア %>
-            <div class="review-image-box">
-              <% if review.image.attached? %>
-                <%= image_tag review.image, class: "review-image" %>
-              <% else %>
-                <div class="review-no-image">No Image</div>
-              <% end %>
-              <span class="review-category-badge"><%= review.category.name %></span>
+        <%= link_to restaurant_path(review.restaurant), class: "review-card-link" do %>
+        <div class="review-card">
+          <div class="review-image-box">
+            <% if review.image.attached? %>
+              <%= image_tag review.image, class: "review-image" %>
+            <% else %>
+              <div class="review-no-image">No Image</div>
+            <% end %>
+            <span class="review-category-badge"><%= review.category.name %></span>
+          </div>
+
+          <div class="review-content">
+            <div class="review-restaurant-name"><%= review.restaurant.name %></div>
+            <h3 class="review-title"><%= review.title %></h3>
+
+            <div class="review-rating">
+              <span class="stars"><%= "★" * review.rating %><%= "☆" * (5 - review.rating) %></span>
+              <span class="rating-num">(<%= review.rating %>.0)</span>
             </div>
 
-            <%# テキスト情報エリア %>
-            <div class="review-content">
-              <div class="review-restaurant-name"><%= review.restaurant.name %></div>
-              <h3 class="review-title"><%= review.title %></h3>
+            <p class="review-body"><%= truncate(review.body, length: 60) %></p>
 
-              <div class="review-rating">
-                <span class="stars"><%= "★" * review.rating %><%= "☆" * (5 - review.rating) %></span>
-                <span class="rating-num">(<%= review.rating %>.0)</span>
-              </div>
-
-              <p class="review-body"><%= truncate(review.body, length: 60) %></p>
-
-              <div class="review-meta">
-                <span>👤 <%= review.user.nickname %></span>
-                <span>📅 <%= review.visited_date.strftime("%Y/%m/%d") %></span>
-              </div>
+            <div class="review-meta">
+              <span>👤 <%= review.user.nickname %></span>
+              <span>📅 <%= review.visited_date.strftime("%Y/%m/%d") %></span>
             </div>
           </div>
-        <% end %>
+        </div>
+      <% end %>
+    <% end %>
       </div>
     <% else %>
       <p class="no-reviews-msg">まだレビューが投稿されていません。「Post」から最初のお店を投稿してみましょう！</p>

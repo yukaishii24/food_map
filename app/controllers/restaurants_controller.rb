@@ -6,6 +6,11 @@ class RestaurantsController < ApplicationController
     @reviews = Review.includes(:user, :restaurant).order(created_at: :desc)
   end
 
+  def show
+    @restaurant = Restaurant.find(params[:id])
+    @reviews = @restaurant.reviews.includes(:user).with_attached_image.order(created_at: :desc)
+  end
+
   def new
     @restaurant_review = RestaurantReview.new
   end

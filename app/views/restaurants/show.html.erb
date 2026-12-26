@@ -1,0 +1,100 @@
+<%= render "bar" %>
+
+<div class="show-wrapper">
+  <div class="show-container">
+    <section class="restaurant-detail-card">
+      <div class="detail-header">
+        <h1 class="detail-name"><%= @restaurant.name %></h1>
+        <% if @reviews.any? %>
+          <% avg_rating = (@reviews.sum(:rating).to_f / @reviews.count).round(1) %>
+          <div class="detail-avg-rating">
+            <span class="stars">★</span> <strong><%= avg_rating %></strong>
+            <span class="review-count">（口コミ <%= @reviews.count %>件）</span>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="detail-info-list">
+        <div class="detail-info-item">
+          <span class="info-label">📍 住所</span>
+          <span class="info-text"><%= @restaurant.address %></span>
+        </div>
+
+        <% if @restaurant.website.present? %>
+          <div class="detail-info-item">
+            <span class="info-label">🌐 Webサイト</span>
+            <span class="info-text">
+              <%= link_to @restaurant.website, @restaurant.website, target: "_blank", rel: "noopener noreferrer", class: "website-link" %>
+            </span>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="detail-map-box">
+        <% base_url = "https://google.co.jp" %>
+        <% query = ERB::Util.url_encode("#{@restaurant.name} #{@restaurant.address}") %>
+        <% path = "/maps?output=embed&q=#{query}&z=16" %>
+        <iframe
+          src="<%= base_url + path %>"
+          width="100%"
+          height="100%"
+          style="border:0; display:block;"
+          allowfullscreen=""
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <section class="detail-reviews-section">
+      <div class="detail-reviews-header">
+        <h2 class="section-title" style="margin-bottom: 0;">みんなのレビュー（<%= @reviews.count %>件）</h2>
+        <% if user_signed_in? %>
+          <%= link_to "＋ このお店のレビューを書く", new_restaurant_path, class: "btn-write-review" %>
+        <% end %>
+      </div>
+
+      <% if @reviews.present? %>
+        <div class="detail-review-list">
+          <% @reviews.each do |review| %>
+            <article class="detail-review-item">
+              <div class="review-item-top">
+                <div class="review-user-info">
+                  <span class="user-name">👤 <%= review.user.nickname %></span>
+                  <span class="visited-date">訪問日: <%= review.visited_date.strftime("%Y年%m月%d日") %></span>
+                </div>
+                <div class="review-badges">
+                  <span class="badge-tag"><%= review.category.name %></span>
+                  <span class="badge-tag scene"><%= review.scene.name %></span>
+                </div>
+              </div>
+
+              <div class="review-item-rating">
+                <span class="stars"><%= "★" * review.rating %><%= "☆" * (5 - review.rating) %></span>
+                <span class="rating-num"><%= review.rating %>.0</span>
+              </div>
+
+              <h3 class="review-item-title"><%= review.title %></h3>
+
+              <%# 改行を反映させて全文を表示 %>
+              <div class="review-item-body">
+                <%= simple_format(h(review.body)) %>
+              </div>
+
+              <% if review.image.attached? %>
+                <div class="review-item-image">
+                  <%= image_tag review.image, class: "detail-photo" %>
+                </div>
+              <% end %>
+            </article>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="no-reviews-msg">まだレビューがありません。</p>
+      <% end %>
+    </section>
+
+    <div class="back-link-area">
+      <%= link_to "← トップページ（地図一覧）に戻る", root_path, class: "back-link" %>
+    </div>
+  </div>
+</div>
