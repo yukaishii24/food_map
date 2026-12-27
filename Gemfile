@@ -69,3 +69,4 @@ end
 
 gem "devise"
 gem 'dotenv-rails'
+gem 'active_hash'

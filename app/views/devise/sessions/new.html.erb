@@ -2,32 +2,154 @@
   <div class="auth-header">
     <%= link_to "Food Map", root_path, class: "app-title" %>
   </div>
-  <div class="auth-container">
-    <h2 class="auth-title">ログイン</h2>
 
-    <%# ログイン失敗時のフラッシュメッセージ表示 %>
-    <div class="login-flash-message">
-      <%= flash[:alert] %>
-    </div>
+  <div class="auth-container" style="max-width: 640px;">
+    <h2 class="auth-title">お店とレビューを投稿する</h2>
 
-    <%= form_with model: @user, url: user_session_path, class: 'auth-form', local: true do |f| %>
-      <div class="form-group">
-        <%= f.label :email, "メールアドレス" %>
-        <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "登録済みのメールアドレス", class: "form-input" %>
+    <%= form_with model: @restaurant_review, url: restaurants_path, class: 'auth-form', local: true do |f| %>
+      <%# エラーメッセージ表示 %>
+      <% if @restaurant_review.errors.any? %>
+        <div id="error_explanation">
+          <h2><%= @restaurant_review.errors.count %>件のエラーが発生しました</h2>
+          <ul>
+            <% @restaurant_review.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%#お店の情報%>
+      <h3 style="font-size: 16px; color: #ff7043; border-left: 4px solid #ff7043; padding-left: 10px; margin-bottom: 16px;">
+        1. お店の情報
+      </h3>
+
+      <%# ▼ 検索窓（ここで店名を入力して候補を選択する） %>
+      <div class="form-group" style="background-color: #fff8f0; padding: 15px; border-radius: 8px; border: 1px dashed #ff7043;">
+        <label for="place-search-input" style="color: #e64a19;">🔍 お店を検索して自動入力</label>
+        <input id="place-search-input" type="text" placeholder="店名や駅名を入力して候補から選択（例: 渋谷 カフェ）" class="form-input" autocomplete="off">
+        <p style="font-size: 12px; color: #666; margin: 6px 0 0 0;">※ 候補リストからお店をクリックすると、下の項目が自動で埋まります。</p>
       </div>
 
       <div class="form-group">
-        <%= f.label :password, "パスワード" %>
-        <%= f.password_field :password, autocomplete: "current-password", placeholder: "パスワードを入力", class: "form-input" %>
+        <%= f.label :name, "店名" %><span class="required">必須</span>
+        <%= f.text_field :name, id: "restaurant_name", placeholder: "上の検索から自動入力されます", class: "form-input", readonly: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :address, "住所" %><span class="required">必須</span>
+        <%= f.text_field :address, id: "restaurant_address", placeholder: "上の検索から自動入力されます", class: "form-input", readonly: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :website, "Webサイト / SNS（任意）" %>
+        <%= f.text_field :website, id: "restaurant_website", placeholder: "登録がある場合は自動入力されます", class: "form-input" %>
+      </div>
+
+      <%# ▼ 店舗ID・緯度・経度は裏側で自動セットする（画面からは隠す） %>
+      <%= f.hidden_field :place_id, id: "restaurant_place_id" %>
+      <%= f.hidden_field :latitude, id: "restaurant_latitude" %>
+      <%= f.hidden_field :longitude, id: "restaurant_longitude" %>
+
+      <hr style="border: none; border-top: 1px solid #eeeeee; margin: 30px 0;">
+
+      <%#レビューの情報%>
+      <h3 style="font-size: 16px; color: #ff7043; border-left: 4px solid #ff7043; padding-left: 10px; margin-bottom: 16px;">
+        2. あなたのレビュー
+      </h3>
+
+      <div class="form-group">
+        <%= f.label :title, "レビュータイトル" %><span class="required">必須</span>
+        <%= f.text_field :title, placeholder: "例) 駅近で雰囲気抜群！絶品パスタが食べられるお店", class: "form-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :rating, "おすすめ度（星1〜5）" %><span class="required">必須</span>
+        <%= f.select :rating, [["★★★★★ (5)", 5], ["★★★★☆ (4)", 4], ["★★★☆☆ (3)", 3], ["★★☆☆☆ (2)", 2], ["★☆☆☆☆ (1)", 1]], { include_blank: "選択してください" }, class: "form-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :category_id, "ジャンル" %><span class="required">必須</span>
+        <%= f.collection_select :category_id, Category.all, :id, :name, {}, { class: "form-input" } %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :scene_id, "利用シーン" %><span class="required">必須</span>
+        <%= f.collection_select :scene_id, Scene.all, :id, :name, {}, { class: "form-input" } %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :visited_date, "訪問日" %><span class="required">必須</span>
+        <%= f.date_field :visited_date, class: "form-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :image, "料理・外観の写真（任意）" %>
+        <%= f.file_field :image, class: "form-input", style: "padding: 8px;" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :body, "感想・レビュー本文" %><span class="required">必須</span>
+        <%= f.text_area :body, rows: 5, placeholder: "注文したメニューや味の感想、お店の雰囲気などを書いてください", class: "form-input" %>
       </div>
 
       <div class="form-actions">
-        <%= f.submit "ログイン", class: "btn-submit" %>
+        <%= f.submit "この内容で投稿する", class: "btn-submit" %>
       </div>
     <% end %>
 
     <div class="auth-links">
-      <%= link_to "新規会員登録はこちら", new_user_registration_path %>
+      <%= link_to "トップページへ戻る", root_path %>
     </div>
   </div>
 </div>
+
+<%# Google Places API オートコンプリート処理 %>
+<script>
+  function initAutocomplete() {
+    const input = document.getElementById("place-search-input");
+    if (!input) return;
+
+    // 日本国内の飲食店・施設に絞って検索候補を出す設定
+    const options = {
+      componentRestrictions: { country: "jp" },
+      fields: ["place_id", "name", "formatted_address", "geometry", "website"],
+      types: ["establishment"]
+    };
+
+    const autocomplete = new google.maps.places.Autocomplete(input, options);
+
+    // 検索窓でEnterキーを押したときにフォームが誤送信されるのを防ぐ
+    input.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+      }
+    });
+
+    // 候補リストからお店が選択されたときの処理
+    autocomplete.addListener("place_changed", function() {
+      const place = autocomplete.getPlace();
+      if (!place.geometry || !place.geometry.location) {
+        alert("候補リストからお店を選択してください");
+        return;
+      }
+
+      // 住所から不要な「日本、〒xxx-xxxx 」を整形して綺麗にする
+      let cleanAddress = place.formatted_address || "";
+      cleanAddress = cleanAddress.replace(/^日本、\s*〒\d{3}-\d{4}\s*/, "");
+
+      // 各フォーム欄に自動入力
+      document.getElementById("restaurant_place_id").value = place.place_id || "";
+      document.getElementById("restaurant_name").value = place.name || "";
+      document.getElementById("restaurant_address").value = cleanAddress;
+      document.getElementById("restaurant_latitude").value = place.geometry.location.lat();
+      document.getElementById("restaurant_longitude").value = place.geometry.location.lng();
+      document.getElementById("restaurant_website").value = place.website || "";
+    });
+  }
+</script>
+
+<%# URLが途切れないよう変数で結合して Places ライブラリを読み込む %>
+<% maps_base = "https://googleapis.com" %>
+<% maps_path = "/maps/api/js?key=#{ENV['GOOGLE_MAPS_API_KEY']}&libraries=places&callback=initAutocomplete" %>
+<script src="<%= maps_base + maps_path %>" async defer></script>

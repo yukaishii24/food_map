@@ -41,7 +41,7 @@
 | rating       | integer    | null: false                    |
 | visited_date | date       | null: false                    |
 | category_id  | integer    | null: false                    |
-| purpose_id   | integer    | null: false                    |
+| scene_id   　| integer    | null: false                    |
 
 #### Association
 - belongs_to :user
