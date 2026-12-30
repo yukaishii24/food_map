@@ -1,0 +1,66 @@
+<div class="auth-wrapper">
+  <div class="auth-header">
+    <%= link_to "Food Map", root_path, class: "app-title" %>
+  </div>
+
+  <div class="auth-container" style="max-width: 640px;">
+    <h2 class="auth-title">レビューを編集する</h2>
+    <p style="margin-bottom: 20px; font-weight: bold;">対象のお店：<%= @review.restaurant.name %></p>
+
+    <%= form_with model: @review, class: 'auth-form', local: true do |f| %>
+      <% if @review.errors.any? %>
+        <div id="error_explanation">
+          <h2><%= @review.errors.count %>件のエラーが発生しました</h2>
+          <ul>
+            <% @review.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="form-group">
+        <%= f.label :title, "レビュータイトル" %><span class="required">必須</span>
+        <%= f.text_field :title, class: "form-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :rating, "おすすめ度（星1〜5）" %><span class="required">必須</span>
+        <%= f.select :rating, [["★★★★★ (5)", 5], ["★★★★☆ (4)", 4], ["★★★☆☆ (3)", 3], ["★★☆☆☆ (2)", 2], ["★☆☆☆☆ (1)", 1]], {}, class: "form-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :category_id, "ジャンル" %><span class="required">必須</span>
+        <%= f.collection_select :category_id, Category.all, :id, :name, {}, { class: "form-input" } %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :scene_id, "利用シーン" %><span class="required">必須</span>
+        <%= f.collection_select :scene_id, Scene.all, :id, :name, {}, { class: "form-input" } %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :visited_date, "訪問日" %><span class="required">必須</span>
+        <%= f.date_field :visited_date, class: "form-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :image, "料理・外観の写真（任意）" %>
+        <%= f.file_field :image, class: "form-input", style: "padding: 8px;" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :body, "感想・レビュー本文" %><span class="required">必須</span>
+        <%= f.text_area :body, rows: 5, class: "form-input" %>
+      </div>
+
+      <div class="form-actions">
+        <%= f.submit "更新する", class: "btn-submit" %>
+      </div>
+    <% end %>
+
+    <div class="auth-links">
+      <%= link_to "トップページへ戻る", root_path %>
+    </div>
+  </div>
+</div>

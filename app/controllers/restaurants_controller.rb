@@ -2,13 +2,7 @@ class RestaurantsController < ApplicationController
   before_action :authenticate_user!, only: [:new, :create]
 
   def index
-    @restaurants = Restaurant.all
     @reviews = Review.includes(:user, :restaurant).order(created_at: :desc)
-  end
-
-  def show
-    @restaurant = Restaurant.find(params[:id])
-    @reviews = @restaurant.reviews.includes(:user).with_attached_image.order(created_at: :desc)
   end
 
   def new
@@ -17,8 +11,9 @@ class RestaurantsController < ApplicationController
 
   def create
     @restaurant_review = RestaurantReview.new(restaurant_review_params)
-    if @restaurant_review.save
-      redirect_to root_path, notice: "お店とレビューを投稿しました！"
+    if @restaurant_review.valid?
+      @restaurant_review.save
+      redirect_to root_path
     else
       render :new, status: :unprocessable_entity
     end
@@ -28,8 +23,8 @@ class RestaurantsController < ApplicationController
 
   def restaurant_review_params
     params.require(:restaurant_review).permit(
-      :place_id, :name, :address, :latitude, :longitude, :website,
-      :title, :body, :rating, :visited_date, :category_id, :scene_id, :image
+      :name, :address, :website, :place_id, :latitude, :longitude,
+      :title, :rating, :category_id, :scene_id, :visited_date, :image, :body
     ).merge(user_id: current_user.id)
   end
 end

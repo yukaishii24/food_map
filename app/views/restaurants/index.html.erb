@@ -6,3 +6,8 @@
     <%= render "main" %>
   </div>
 </div>
+
+<% if user_signed_in? && current_user.id == restaurant.user_id %>
+  <%= link_to "編集", edit_restaurant_path(restaurant) %>
+  <%= link_to "削除", restaurant_path(restaurant), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
+<% end %>
