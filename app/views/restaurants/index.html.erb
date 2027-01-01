@@ -1,16 +1,2 @@
-<div class="reviews-container">
-  <% @reviews.each do |review| %>
-    <div class="review-card">
-      <h3><%= review.restaurant.name %> - <%= review.title %></h3>
-      <p>評価：★<%= review.rating %> / 訪問日：<%= review.visited_date %></p>
-      <p><%= review.body %></p>
-
-      <% if user_signed_in? && current_user.id == review.user_id %>
-        <div class="review-actions">
-          <%= link_to "編集", edit_review_path(review) %>
-          <%= link_to "削除", review_path(review), data: { turbo_method: :delete, turbo_confirm: "このレビューを削除しますか？" } %>
-        </div>
-      <% end %>
-    </div>
-  <% end %>
-</div>
+<%= render "bar" %>
+<%= render "main" %>

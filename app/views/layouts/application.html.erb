@@ -5,12 +5,21 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css">
+    <link rel="stylesheet" type="text/css" href="https://cloudflare.com">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <%= yield %>
+    <header class="top-bar">
+      <%= link_to "FoodMap", root_path, class: "app-title" %>
+      <div class="top-bar-right">
+        <%= link_to "レビューを投稿", "#", class: "post-link" %>
+      </div>
+    </header>
+
+    <main class="main-area">
+      <%= yield %>
+    </main>
   </body>
 </html>
